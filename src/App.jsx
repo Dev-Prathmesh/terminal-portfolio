@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function CommandPromptPortfolio() {
@@ -15,7 +15,14 @@ export default function CommandPromptPortfolio() {
   const [currentCommand, setCurrentCommand] = useState("");
   const [cmdIndex, setCmdIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
+  const terminalEndRef = useRef(null);
 
+  useEffect(() => {
+    terminalEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [history, currentCommand]);
   const content = {
     "whoami": (
       <div>
@@ -45,14 +52,14 @@ export default function CommandPromptPortfolio() {
         <div>
           <div className="text-white font-semibold">Globalminds</div>
           <div>Senior Software Engineer| 2024 - Present</div>
-          <div> 
+          <div>
             <ul>
               <li> (*)Improved system performance by 30%, enhancing overall efficiency by 15%.</li>
               <li> (*)Reduced server costs by 20% through cloud resource optimization.</li>
               <li> (*)worked with ADiA Abu Dhabi investment authority</li>
               <li> (*)Got Certified From Oracle as Cloud Associate Architect</li>
             </ul>
-            </div>
+          </div>
         </div>
         <div>
           <div className="text-white font-semibold">Tract Cybernetics Pvt. Ltd.</div>
@@ -65,10 +72,10 @@ export default function CommandPromptPortfolio() {
               <li> (*)Worked with REST APIs using Postman.</li>
               <li> (*)Streamlined CI/CD pipelines, achieving 30% faster deployment times.</li>
             </ul>
-            
-            
-            
-            </div>
+
+
+
+          </div>
         </div>
         <div>
           <div className="text-white font-semibold">Remote Software Solutions</div>
@@ -80,9 +87,9 @@ export default function CommandPromptPortfolio() {
               <li> (*)Written SQL Queries to Increase Application Performance.</li>
               <li> (*)Deployed Code on AWS EC2 Servers. Fetched data Form RDMS.</li>
             </ul>
-            
-            
-            </div>
+
+
+          </div>
         </div>
       </div>
     ),
@@ -131,7 +138,7 @@ export default function CommandPromptPortfolio() {
           <div className="ml-4 text-sm text-green-500">Prathmesh@portfolio: ~</div>
         </div>
 
-        <div className="p-6 min-h-[600px]">
+        <div className="p-6 min-h-[600px] max-h-[80vh] overflow-y-auto">
           {history.map((item, i) => (
             <motion.div
               key={i}
@@ -170,6 +177,7 @@ export default function CommandPromptPortfolio() {
               <span className="animate-pulse">█</span>
             </div>
           )}
+          <div ref={terminalEndRef} />
         </div>
       </div>
     </div>
