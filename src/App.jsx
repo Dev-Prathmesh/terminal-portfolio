@@ -138,7 +138,7 @@ export default function CommandPromptPortfolio() {
           <div className="ml-4 text-sm text-green-500">Prathmesh@portfolio: ~</div>
         </div>
 
-        <div className="p-6 min-h-[600px] max-h-[80vh] overflow-y-auto">
+        <div className="p-6 min-h-[600px] ">
           {history.map((item, i) => (
             <motion.div
               key={i}
